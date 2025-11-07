@@ -1,0 +1,82 @@
+graph_rag_docs
+
+graph_rag_docs/
+├─ requirements.txt
+├─ config.py
+├─ graph_db.py
+├─ pdf_utils.py
+└─ rag_app.py       # Streamlit entrypoint
+
+streamlit
+PyPDF2
+neo4j
+openai
+python-dotenv
+
+
+# 1. Make sure venv module is installed
+sudo apt update
+sudo apt install -y python3-venv
+
+# 2. Create virtualenv named "venv"
+python3 -m venv graph_rag_docs_venv
+
+# 3. Activate it
+source graph_rag_docs_venv/bin/activate
+
+# 4. Upgrade pip
+pip install --upgrade pip
+
+pip install -r requirements.txt
+
+
+sudo apt update
+sudo apt install -y wget gnupg apt-transport-https
+
+# Add GPG key
+wget -O - https://debian.neo4j.com/neotechnology.gpg.key | \
+  sudo gpg --dearmor -o /usr/share/keyrings/neo4j.gpg
+
+# Add Neo4j repository (stable 5.x)
+echo "deb [signed-by=/usr/share/keyrings/neo4j.gpg] https://debian.neo4j.com stable 5" | \
+  sudo tee /etc/apt/sources.list.d/neo4j.list
+
+sudo apt update
+
+
+sudo apt install -y neo4j
+
+
+sudo systemctl enable neo4j
+sudo systemctl start neo4j
+
+# Check status
+systemctl status neo4j
+
+
+4️⃣ Initial Neo4j login & password
+4.1 Browser UI (if you have a desktop / browser access)
+
+Open:
+
+http://localhost:7474
+
+Default credentials (first time):
+
+User: neo4j
+
+Password: neo4j
+
+It will force you to set a new password.
+Remember this — you will use it in your config.py / .env.
+
+4.2 Or using cypher-shell (terminal way)
+
+cypher-shell -u neo4j -p neo4j
+
+
+# Activate venv
+source venv/bin/activate
+
+# Run Streamlit app
+streamlit run rag_app.py
